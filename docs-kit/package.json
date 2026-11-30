@@ -71,7 +71,7 @@
   },
   "peerDependencies": {
     "@astrojs/preact": "^6.1.0",
-    "@astrojs/starlight": "~0.42.6",
+    "@astrojs/starlight": "~0.43.1",
     "@bhodgson/design-system": "workspace:^",
     "astro": "^7.4.1",
     "preact": "^10.29.8"
@@ -85,7 +85,7 @@
   },
   "devDependencies": {
     "@astrojs/preact": "^6.1.0",
-    "@astrojs/starlight": "~0.42.6",
+    "@astrojs/starlight": "~0.43.1",
     "@bhodgson/design-system": "workspace:^",
     "@types/node": "^24.19.2",
     "astro": "^7.4.1",
