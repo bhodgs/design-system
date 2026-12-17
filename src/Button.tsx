@@ -1,5 +1,5 @@
 import { cva } from "class-variance-authority";
-import type { JSX } from "preact";
+import type { ButtonHTMLAttributes } from "preact";
 import { cn } from "./cn.ts";
 
 // The thick bottom edge gives a pressable look; pressing moves the button down onto it.
@@ -55,7 +55,7 @@ export const buttonClass = cva(
  * The props for {@link Button}: every `<button>` attribute, plus these.
  * @group Controls
  */
-export type ButtonProps = JSX.ButtonHTMLAttributes & {
+export type ButtonProps = ButtonHTMLAttributes & {
   /** Defaults to `primary`. Icon buttons need an `aria-label`. */
   variant?: ButtonVariant;
   /** Defaults to `md`. Matches the height of fields of the same size. */
