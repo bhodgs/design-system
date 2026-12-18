@@ -1,5 +1,17 @@
 # @bhodgson/docs
 
+## 0.3.0
+
+### Minor Changes
+
+- 088eab3: Works with Preact 11 as well as Preact 10. The `preact` peer range is now `^10.29.8 || ^11.0.2`, and component props are typed with Preact's own attribute types, such as `AnchorHTMLAttributes` from `preact`, in place of the `JSX` namespace members that Preact 11 removed.
+- fed87fa: Needs Starlight 0.43. The `@astrojs/starlight` peer range moves from `~0.42.6` to `~0.43.2`, so sites using these docs need to update Starlight with it.
+
+### Patch Changes
+
+- Updated dependencies [088eab3]
+  - @bhodgson/design-system@0.8.0
+
 ## 0.2.0
 
 ### Minor Changes
