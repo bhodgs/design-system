@@ -1,5 +1,5 @@
 import { cva } from "class-variance-authority";
-import type { ComponentChildren, JSX } from "preact";
+import type { AnchorHTMLAttributes, ComponentChildren } from "preact";
 import { cn } from "./cn.ts";
 
 /**
@@ -42,7 +42,7 @@ export function Highlight({ tone, children }: HighlightProps) {
  * The props for {@link Link}: every `<a>` attribute, plus these.
  * @group Text
  */
-export type LinkProps = JSX.AnchorHTMLAttributes & { class?: string };
+export type LinkProps = AnchorHTMLAttributes & { class?: string };
 
 /**
  * A link with a bold underline.

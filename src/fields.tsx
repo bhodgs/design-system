@@ -1,4 +1,9 @@
-import type { ComponentChildren, JSX } from "preact";
+import type {
+  ComponentChildren,
+  InputHTMLAttributes,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from "preact";
 import { cn } from "./cn.ts";
 
 const field =
@@ -8,7 +13,7 @@ const field =
  * The props for {@link Input}: every `<input>` attribute, plus these.
  * @group Controls
  */
-export type InputProps = JSX.InputHTMLAttributes & { class?: string };
+export type InputProps = InputHTMLAttributes & { class?: string };
 
 /**
  * A text input, the same height as a medium {@link Button}. Wrap it in a {@link Field} to label it.
@@ -22,7 +27,7 @@ export function Input({ class: extra, ...props }: InputProps) {
  * The props for {@link Select}: every `<select>` attribute, plus these.
  * @group Controls
  */
-export type SelectProps = JSX.SelectHTMLAttributes & {
+export type SelectProps = SelectHTMLAttributes & {
   /** Applies to the wrapper around the select, for layout such as `flex-1`. */
   class?: string;
 };
@@ -56,7 +61,7 @@ export function Select({ class: extra, ...props }: SelectProps) {
  * The props for {@link TextArea}: every `<textarea>` attribute, plus these.
  * @group Controls
  */
-export type TextAreaProps = JSX.TextareaHTMLAttributes & { class?: string };
+export type TextAreaProps = TextareaHTMLAttributes & { class?: string };
 
 /**
  * A multi-line text input. Wrap it in a {@link Field} to label it.

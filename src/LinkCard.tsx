@@ -1,5 +1,5 @@
 import { cva } from "class-variance-authority";
-import type { ComponentChildren, JSX } from "preact";
+import type { AnchorHTMLAttributes, ComponentChildren } from "preact";
 import { cn } from "./cn.ts";
 
 /**
@@ -28,7 +28,7 @@ export const cardClass = cva("rounded-xl border shadow-window", {
  * The props for {@link LinkCard}: every `<a>` attribute, plus these.
  * @group Navigation
  */
-export type LinkCardProps = JSX.AnchorHTMLAttributes & {
+export type LinkCardProps = AnchorHTMLAttributes & {
   /** `accent` for the one to pick first. Defaults to `neutral`. */
   tone?: "neutral" | "accent";
   /** Shown at the end in the accent colour. Defaults to →. */

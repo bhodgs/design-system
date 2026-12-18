@@ -12,15 +12,17 @@ const introduced = "[p+&]:mt-2.5";
 const heading =
   "font-mono font-bold tracking-[-0.02em] leading-[1.3] text-balance";
 
-type Props<T extends EventTarget> = JSX.HTMLAttributes<T> & {
-  class?: string;
-};
+/** The props of one HTML element, as JSX types them, with `class` as a plain string. */
+type Props<Tag extends keyof JSX.IntrinsicElements> =
+  JSX.IntrinsicElements[Tag] & {
+    class?: string;
+  };
 
 /**
  * A section heading in rendered Markdown, well clear of the section before.
  * @group Text
  */
-export function H2({ class: extra, ...props }: Props<HTMLHeadingElement>) {
+export function H2({ class: extra, ...props }: Props<"h2">) {
   return (
     <h2
       class={cn("mt-14 text-2xl text-ink first:mt-0", heading, extra)}
@@ -33,7 +35,7 @@ export function H2({ class: extra, ...props }: Props<HTMLHeadingElement>) {
  * A subheading in rendered Markdown, in the `tertiary` colour so it doesn't read as a link.
  * @group Text
  */
-export function H3({ class: extra, ...props }: Props<HTMLHeadingElement>) {
+export function H3({ class: extra, ...props }: Props<"h3">) {
   return (
     <h3
       class={cn("mt-9 text-lg text-tertiary first:mt-0", heading, extra)}
@@ -46,7 +48,7 @@ export function H3({ class: extra, ...props }: Props<HTMLHeadingElement>) {
  * A minor heading in rendered Markdown.
  * @group Text
  */
-export function H4({ class: extra, ...props }: Props<HTMLHeadingElement>) {
+export function H4({ class: extra, ...props }: Props<"h4">) {
   return (
     <h4
       class={cn("mt-9 text-base text-ink first:mt-0", heading, extra)}
@@ -59,7 +61,7 @@ export function H4({ class: extra, ...props }: Props<HTMLHeadingElement>) {
  * A paragraph in rendered Markdown. It avoids a last line of one word.
  * @group Text
  */
-export function P({ class: extra, ...props }: Props<HTMLParagraphElement>) {
+export function P({ class: extra, ...props }: Props<"p">) {
   return <p class={cn(block, "leading-7 text-pretty", extra)} {...props} />;
 }
 
@@ -67,7 +69,7 @@ export function P({ class: extra, ...props }: Props<HTMLParagraphElement>) {
  * A bulleted list in rendered Markdown.
  * @group Text
  */
-export function Ul({ class: extra, ...props }: Props<HTMLUListElement>) {
+export function Ul({ class: extra, ...props }: Props<"ul">) {
   return (
     <ul
       class={cn(block, introduced, "list-disc pl-6 leading-7", extra)}
@@ -80,7 +82,7 @@ export function Ul({ class: extra, ...props }: Props<HTMLUListElement>) {
  * A numbered list in rendered Markdown.
  * @group Text
  */
-export function Ol({ class: extra, ...props }: Props<HTMLOListElement>) {
+export function Ol({ class: extra, ...props }: Props<"ol">) {
   return (
     <ol
       class={cn(block, introduced, "list-decimal pl-6 leading-7", extra)}
@@ -93,7 +95,7 @@ export function Ol({ class: extra, ...props }: Props<HTMLOListElement>) {
  * A list item in rendered Markdown, with a muted marker.
  * @group Text
  */
-export function Li({ class: extra, ...props }: Props<HTMLLIElement>) {
+export function Li({ class: extra, ...props }: Props<"li">) {
   return (
     <li class={cn("mt-1.5 first:mt-0 marker:text-muted", extra)} {...props} />
   );
@@ -103,7 +105,7 @@ export function Li({ class: extra, ...props }: Props<HTMLLIElement>) {
  * Bold, at full weight: what the eye catches on a skim.
  * @group Text
  */
-export function Strong({ class: extra, ...props }: Props<HTMLElement>) {
+export function Strong({ class: extra, ...props }: Props<"strong">) {
   return <strong class={cn("font-bold", extra)} {...props} />;
 }
 
@@ -111,7 +113,7 @@ export function Strong({ class: extra, ...props }: Props<HTMLElement>) {
  * Inline code in rendered Markdown, on the sunken surface. Inside a code block it takes the block's styles instead.
  * @group Text
  */
-export function Code({ class: extra, ...props }: Props<HTMLElement>) {
+export function Code({ class: extra, ...props }: Props<"code">) {
   return (
     <code
       class={cn(
@@ -129,7 +131,7 @@ export function Code({ class: extra, ...props }: Props<HTMLElement>) {
  * `defaultColor: false`, each token takes the colour for the page's theme.
  * @group Text
  */
-export function Pre({ class: extra, ...props }: Props<HTMLPreElement>) {
+export function Pre({ class: extra, ...props }: Props<"pre">) {
   return (
     <pre
       class={cn(
@@ -148,10 +150,7 @@ export function Pre({ class: extra, ...props }: Props<HTMLPreElement>) {
  * A quote in rendered Markdown.
  * @group Text
  */
-export function Blockquote({
-  class: extra,
-  ...props
-}: Props<HTMLQuoteElement>) {
+export function Blockquote({ class: extra, ...props }: Props<"blockquote">) {
   return (
     <blockquote
       class={cn(block, "border-l-4 border-line-strong pl-4 text-muted", extra)}
@@ -164,7 +163,7 @@ export function Blockquote({
  * A divider in rendered Markdown.
  * @group Text
  */
-export function Hr({ class: extra, ...props }: Props<HTMLHRElement>) {
+export function Hr({ class: extra, ...props }: Props<"hr">) {
   return (
     <hr
       class={cn("my-10 border-0 border-t border-line first:mt-0", extra)}
@@ -177,7 +176,7 @@ export function Hr({ class: extra, ...props }: Props<HTMLHRElement>) {
  * A table in rendered Markdown.
  * @group Text
  */
-export function Table({ class: extra, ...props }: Props<HTMLTableElement>) {
+export function Table({ class: extra, ...props }: Props<"table">) {
   return (
     <table
       class={cn(block, "w-full border-collapse text-sm", extra)}
@@ -190,7 +189,7 @@ export function Table({ class: extra, ...props }: Props<HTMLTableElement>) {
  * A table's column heading in rendered Markdown.
  * @group Text
  */
-export function Th({ class: extra, ...props }: Props<HTMLTableCellElement>) {
+export function Th({ class: extra, ...props }: Props<"th">) {
   return (
     <th
       class={cn(
@@ -206,7 +205,7 @@ export function Th({ class: extra, ...props }: Props<HTMLTableCellElement>) {
  * A table cell in rendered Markdown.
  * @group Text
  */
-export function Td({ class: extra, ...props }: Props<HTMLTableCellElement>) {
+export function Td({ class: extra, ...props }: Props<"td">) {
   return (
     <td
       class={cn("border-b border-line py-2 pr-4 align-top", extra)}
@@ -219,7 +218,7 @@ export function Td({ class: extra, ...props }: Props<HTMLTableCellElement>) {
  * An image in rendered Markdown.
  * @group Text
  */
-export function Img({ class: extra, ...props }: Props<HTMLImageElement>) {
+export function Img({ class: extra, ...props }: Props<"img">) {
   return <img class={cn("rounded-lg", extra)} {...props} />;
 }
 

@@ -6,7 +6,7 @@ import { cn } from "./cn.ts";
  * @group Layout
  */
 export type DisclosureProps = Omit<
-  JSX.HTMLAttributes<HTMLDetailsElement>,
+  JSX.IntrinsicElements["details"],
   "title"
 > & {
   title: ComponentChildren;
